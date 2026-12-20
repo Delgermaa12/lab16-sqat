@@ -22,7 +22,7 @@ OS name: "linux", version: "6.12.122+deb13-amd64", arch: "amd64"
 
 ## Тестийн дизайн ба урсгал
 
-EP, BVA, JUnit тестийн төлөвлөгөө: [`test-design.md`](./test-design.md). Дизайныг шинэ тестээс өмнө тусдаа commit хийсэн. PR #1-д 8 эхлэлийн тестийг хадгалж, 18 параметртэй/нэмэлт шалгалт нэмж нийт 26 тест болгосон. PR #1 эхлээд 4 assertion failure-тай улаан болсон; 3 өөр кодын алдааг зассаны дараа CI ногоон болж merge хийгдсэн. [`results/mvn-test-red.txt`](./results/mvn-test-red.txt), [`results/mvn-verify-fixed.txt`](./results/mvn-verify-fixed.txt).
+EP, BVA, JUnit тестийн төлөвлөгөө: [`test-design.md`](./test-design.md). Дизайныг тестээс өмнөх `374bc33` commit-д хийсэн; GitHub ruleset үүсгэж `main` хамгаалахаас өмнөх тул эхний commit-оор main-д орсон бөгөөд PR #1-ийн branch-д харагдахгүй. PR #1-д 8 эхлэлийн тестийг хадгалж, 18 параметртэй/нэмэлт шалгалт нэмж нийт 26 тест болгосон. Эхний тест-only push `5ae51b2` GitHub Checks дээр улаан болсон ([failed CI run](https://github.com/Delgermaa12/lab16-sqat/actions/runs/50642473125)); 3 өөр кодын алдааг зассаны дараах `0402485` push ногоон болсон ([passed CI run](https://github.com/Delgermaa12/lab16-sqat/actions/runs/50642664787)). Локал нотолгоо: [`results/mvn-test-red.txt`](./results/mvn-test-red.txt), [`results/mvn-verify-fixed.txt`](./results/mvn-verify-fixed.txt).
 
 ## Илэрсэн алдаа
 
@@ -44,7 +44,7 @@ JaCoCo эхлэл: `LINE_MISSED=0`, `LINE_COVERED=18` буюу 100% мөрийн
 | Хилийн тестүүдийн дараах өмнөх хэмжилт | 32 | 32 | 100% | [`results/pit-before.txt`](./results/pit-before.txt) |
 | Дараах хэмжилт | 32 | 32 | 100% | [`results/pit-after.txt`](./results/pit-after.txt) |
 
-PIT-ийн өмнөх хэмжилтэд амьд мутант үлдээгүй тул нэмэлт тест зохиомлоор нэмээгүй; өмнөх/дараах тайланд 0 survived гэж баталгаажсан. Хилийн тестүүдийг нэмж оруулахад 31/23 (74%)-аас 32/32 (100%) болсон.
+Эндэх “өмнөх” гэдэг нь mutation сайжруулалтын ажлын эхний хэмжилт: boundary тестүүд нэмэгдсэний дараа 32/32 аль хэдийн алсан байв. PIT-ийн дараах ажиллуулалт ижил production болон тестийн код дээр дахин баталгаажуулалт хийсэн; код өөрчлөгдөөгүй учир хоёр тайлан хоёулаа 32/32, 100%, 0 амьд мутант. Иймээс нэмэлт тест зохиомлоор нэмээгүй. Starter-ын 31-ээс дараагийн хувилбарын 32 мутант болсон нь алдаатай weekend тооцоог `price / 20`-оос `price * 20 / 100` болгон зассаны дараах PIT scan юм: Math mutator энэ шинэ арифметик илэрхийлэлд нэгээр олон (4 → 5) мутант үүсгэсэн; бусад бүлгийн тоо ижил. Жишээ нь PIT тайланд `groupSize >= 10` нөхцөлийн boundary mutant алуулсан гэж байна; `finalPriceAtGroupDiscountBoundary` тест 9 ба 10 хүний утгаар тэр босгыг шууд шалгана. Weekend-ийн conditional болон тооцооны мутантууд ч `finalPriceAtWeekendBoundary`-ийн false/true үед яг үнэ шалгалтаар алуулсан.
 
 ## GitHub ба review
 
@@ -53,6 +53,7 @@ PIT-ийн өмнөх хэмжилтэд амьд мутант үлдээгүй 
 - `main` branch ruleset: PR шаардлагатай, `build` status check шаардлагатай, approvals 0, bypass хоосон, force push/deletion хориглосон.
 - Шууд push татгалзсан бодит гаралт: [`results/direct-push-rejected.txt`](./results/direct-push-rejected.txt).
 - PR #1-ийн self-review: [correctness болон test quality чиглэлийн 2 inline comment](https://github.com/Delgermaa12/lab16-sqat/pull/1#pullrequestreview-6430984846).
+- Self-review comment-уудыг PR #1 merge хийгдсэний дараа GitHub Files changed-ийн тухайн test мөрүүдэд холбон нэмсэн.
 
 ## Дүгнэлт
 
