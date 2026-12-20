@@ -1,23 +1,51 @@
-# Лаб 16 — Эцсийн нэгтгэсэн даалгавар
+# Лаб 16 — Тасалбарын үнийн тест ба засвар
 
-F.CSA313 Программ хангамжийн чанарын баталгаа ба тест (2026 намар)
+GitHub: https://github.com/Delgermaa12/lab16-sqat
 
-Кино театрын тасалбарын үнийн логик (TicketPricing) — спецификацитай,
-гэхдээ хэрэгжүүлэлтэд ХЭД ХЭДЭН алдаа нуугдсан.
+## Орчны хувилбар
 
-## Урсгал
-
-1. **Тест дизайн** — `test-design.md`-д EP/BVA хүснэгт бөглөх
-2. **Репо + CI** — branch protection, гурван хаалгатай `mvn -B verify`
-3. **PR #1** — спецификациас тестүүд бичих → улаан → алдаа баримтжуулж засах → ногоон
-4. **PR #2** — PIT mutation score хэмжиж сайжруулах
-5. **Review** — `review-checklist.md`-ээр
-
-## Командууд
-
-```bash
-mvn verify                                     # 3 хаалга: checkstyle + тест + хамралт(80%)
-mvn test-compile org.pitest:pitest-maven:mutationCoverage   # тайлан: target/pit-reports/index.html (test-compile-гүй бол «No mutations found»)
+```text
+openjdk version "17.0.19" 2026-04-21
+Apache Maven 3.9.9
+Java version: 17.0.19
 ```
 
-Дэлгэрэнгүйг лабораторийн удирдамжаас харна уу.
+Командын бүрэн гаралт: [`results/versions.txt`](./results/versions.txt).
+
+## Тестийн дизайн ба урсгал
+
+EP, BVA, JUnit тестийн төлөвлөгөө: [`test-design.md`](./test-design.md). Дизайныг шинэ тестээс өмнө тусдаа commit хийсэн. PR #1-д 8 эхлэлийн тестийг хадгалж, 18 параметртэй/нэмэлт шалгалт нэмж нийт 26 тест болгосон. PR #1 эхлээд 4 assertion failure-тай улаан болсон; 3 өөр кодын алдааг зассаны дараа CI ногоон болж merge хийгдсэн. [`results/mvn-test-red.txt`](./results/mvn-test-red.txt), [`results/mvn-verify-fixed.txt`](./results/mvn-verify-fixed.txt).
+
+## Илэрсэн алдаа
+
+| № | Кодын байрлал, алдаа | Спецификацийн дагуу | Барьсан тест ба улаан гаралт |
+|---|----------------------|---------------------|-------------------------------|
+| 1 | `TicketPricing.java:36` — `age <= 6` нь 6-г үнэгүй ангилалд оруулсан | 6 нас хүүхдийн ангилалд орж 5000 төгрөг | `basePriceAtChildBoundaries`: `expected: <5000> but was: <0>` |
+| 2 | `TicketPricing.java:42` — ахмад настны шалгалт `age > 65` | 65 наснаас 4000 төгрөгийн ахмадын үнэ үйлчилнэ | `basePriceAtSeniorBoundaries`: `expected: <4000> but was: <10000>` |
+| 3 | `TicketPricing.java:55` — weekend нэмэгдэл 5% (`price / 20`) байсан | 20%; том хүний үнэ 10000-аас 12000 болно | `finalPriceAtWeekendBoundary`: `expected: <12000> but was: <10500>`; `groupDiscountFollowsWeekendIncrease`: `expected: <10200> but was: <8925>` |
+
+Гурав дахь алдаанаас хоёр тест унасан; энэ нь хоёр тусдаа алдаа биш. Засвар бүр зөвхөн production кодыг өөрчилсөн тусдаа commit.
+
+## Coverage ба mutation
+
+JaCoCo эхлэл: `LINE_MISSED=0`, `LINE_COVERED=18` буюу 100% мөрийн хамралт; [`results/jacoco-start.csv`](./results/jacoco-start.csv). Зассан төслийн `mvn clean verify` 26 тестийг амжилттай ажиллуулж, Checkstyle болон 80%-ийн coverage хаалгыг давсан.
+
+| Хэмжилт | Мутант үүсгэсэн | Алсан | Score | Нотолгоо |
+|---------|----------------:|------:|------:|----------|
+| Starter-ын 8 тест | 31 | 23 | 74% | [`results/pit-start.txt`](./results/pit-start.txt) |
+| Хилийн тестүүдийн дараах өмнөх хэмжилт | 32 | 32 | 100% | [`results/pit-before.txt`](./results/pit-before.txt) |
+| Дараах хэмжилт | 32 | 32 | 100% | [`results/pit-after.txt`](./results/pit-after.txt) |
+
+PIT-ийн өмнөх хэмжилтэд амьд мутант үлдээгүй тул нэмэлт тест зохиомлоор нэмээгүй; өмнөх/дараах тайланд 0 survived гэж баталгаажсан. Хилийн тестүүдийг нэмж оруулахад 31/23 (74%)-аас 32/32 (100%) болсон.
+
+## GitHub ба review
+
+- [PR #1 — улаан → ногоон](https://github.com/Delgermaa12/lab16-sqat/pull/1) — merged.
+- [PR #2 — mutation score ба тайлан](https://github.com/Delgermaa12/lab16-sqat/pull/2) — энэ тайлангийн өөрчлөлт.
+- `main` branch ruleset: PR шаардлагатай, `build` status check шаардлагатай, approvals 0, bypass хоосон, force push/deletion хориглосон.
+- Шууд push татгалзсан бодит гаралт: [`results/direct-push-rejected.txt`](./results/direct-push-rejected.txt).
+- Self-review checklist-ийн чиглэлүүдийг шалгасан; inline PR comment-уудыг хүсэлтийн дагуу нэмж хийгээгүй тул энэ үнэлгээний шаардлага дутуу үлдсэн.
+
+## Дүгнэлт
+
+EP нь насыг хүчинтэй ба үнийн ангиудад хувааж, хүчингүй насны утгуудыг ил тод шалгахад тусалсан. BVA-ийн 5/6 заагийн тест 6 насыг үнэгүйд тооцсон алдааг барьсан. 64/65 заагийн тест ахмадын үнэ 65 наснаас эхлэх ёстойг баталсан. Weekend-ийн яг үнийг шалгасан assertion 20%-ийн оронд 5% нэмсэн алдааг илрүүлсэн. Weekend болон бүлгийн хөнгөлөлтийг хамтад нь шалгасан тест хөнгөлөлт нэмэгдлийн дараа тооцогдохыг батлав. Starter-ын 8 ногоон тестүүд ангиудын дундах утгуудыг сонгож, weekend-ийн зөвхөн өсөх чиглэлийг шалгасан тул зааг болон хувь хэмжээний зөрүүг олоогүй. JaCoCo-ийн 100% мөрийн хамралт код ажилласныг л харуулсан бөгөөд зөв тооцоолол гэдгийг батлаагүй. Эхний PIT score 74% байсан бол заагийн тестүүд бүх 32 мутантыг алж 100% болгосон. Бодит ажилд спецификациас EP/BVA үүсгэж, тестийг засвараас өмнө ажиллуулж, CI болон mutation тайлангаар үлдсэн сохор цэгийг нотлох нь үр дүнтэй.
