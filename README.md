@@ -1,13 +1,21 @@
 # Лаб 16 — Тасалбарын үнийн тест ба засвар
 
+Оюутан: О.Дэлгэрмаа
+Оюутны код: B232270024
+
 GitHub: https://github.com/Delgermaa12/lab16-sqat
 
 ## Орчны хувилбар
 
 ```text
 openjdk version "17.0.19" 2026-04-21
+OpenJDK Runtime Environment (build 17.0.19+10-1-deb12u2-Debian)
+OpenJDK 64-Bit Server VM (build 17.0.19+10-1-deb12u2-Debian, mixed mode, sharing)
 Apache Maven 3.9.9
-Java version: 17.0.19
+Maven home: /usr/share/maven
+Java version: 17.0.19, vendor: Debian, runtime: /usr/lib/jvm/java-17-openjdk-amd64
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "6.12.122+deb13-amd64", arch: "amd64"
 ```
 
 Командын бүрэн гаралт: [`results/versions.txt`](./results/versions.txt).
@@ -44,7 +52,7 @@ PIT-ийн өмнөх хэмжилтэд амьд мутант үлдээгүй 
 - [PR #2 — mutation score ба тайлан](https://github.com/Delgermaa12/lab16-sqat/pull/2) — энэ тайлангийн өөрчлөлт.
 - `main` branch ruleset: PR шаардлагатай, `build` status check шаардлагатай, approvals 0, bypass хоосон, force push/deletion хориглосон.
 - Шууд push татгалзсан бодит гаралт: [`results/direct-push-rejected.txt`](./results/direct-push-rejected.txt).
-- Self-review checklist-ийн чиглэлүүдийг шалгасан; inline PR comment-уудыг хүсэлтийн дагуу нэмж хийгээгүй тул энэ үнэлгээний шаардлага дутуу үлдсэн.
+- PR #1-ийн self-review: [correctness болон test quality чиглэлийн 2 inline comment](https://github.com/Delgermaa12/lab16-sqat/pull/1#pullrequestreview-6430984846).
 
 ## Дүгнэлт
 
